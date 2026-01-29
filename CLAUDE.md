@@ -449,7 +449,7 @@ from openai import OpenAI
 # API 配置
 API_KEY = "3054b366b2868b315f5a4cb6f5e5fae9.GVbQ1PQVYmgDzm4K"
 BASE_URL = "https://open.bigmodel.cn/api/paas/v4/"  # 智谱 AI base URL
-MODEL = "glm-4-plus"  # 或 "glm-4-flash" (快速版)
+MODEL = "glm-4.7"  # 或 "glm-4-flash" (快速版)
 
 # 初始化客户端（使用 OpenAI SDK）
 client = OpenAI(
@@ -481,14 +481,14 @@ client = OpenAI(
     api_key="your-openai-api-key",
     base_url="https://api.openai.com/v1"  # OpenAI base URL
 )
-MODEL = "gpt-4"
+MODEL = "gpt-4.7"
 
 # 示例 2: 切换到 Azure OpenAI
 client = OpenAI(
     api_key="your-azure-api-key",
     base_url="https://your-resource.openai.azure.com/openai/deployments/your-deployment"
 )
-MODEL = "gpt-4"
+MODEL = "gpt-4.7"
 
 # 示例 3: 切换到本地模型（如 Ollama）
 client = OpenAI(
