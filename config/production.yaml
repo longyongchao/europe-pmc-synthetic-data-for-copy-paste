@@ -1,0 +1,24 @@
+# Production Configuration
+
+environment: production
+
+# LLM Configuration (Production)
+llm:
+  model: glm-4-plus  # Full model for production
+  temperature: 0.7
+  max_tokens: 2000
+
+# Question Generation (Production)
+question_generation:
+  num_samples: 2000  # Full dataset
+
+# Batch Processing (Production)
+batch:
+  batch_size: 10
+  checkpoint_interval: 100
+  parallel_calls: 5
+  rate_limit: 50
+
+# Logging (Production)
+logging:
+  level: INFO  # Standard logging for production

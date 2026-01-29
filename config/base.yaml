@@ -1,0 +1,73 @@
+# Base Configuration for Europe PMC CopyPaste Data Synthesis
+
+# Environment
+environment: base
+
+# Data Paths
+data:
+  annotations_path: annotations/JSON/ner_rel_fulltext_full.json
+  articles_dir: articles/Sentencised/
+  interim_dir: data/interim/
+  final_dir: data/final/
+
+# LLM API Configuration
+llm:
+  provider: zhipu  # zhipu, openai, azure, etc.
+  model: glm-4-plus
+  base_url: https://open.bigmodel.cn/api/paas/v4/
+  temperature: 0.7
+  max_tokens: 2000
+  timeout: 60
+  max_retries: 3
+  retry_delay: 2
+
+# Knowledge Graph Configuration
+kg:
+  min_cross_doc_docs: 2
+  max_chain_length: 5
+
+# Question Generation
+question_generation:
+  num_samples: 2000
+  min_documents: 2
+  max_documents: 5
+  min_noise_papers: 1
+  max_noise_papers: 3
+
+# Document Retrieval
+doc_retrieval:
+  noise_strategy: jaccard  # jaccard, entity_overlap
+  jaccard_min: 0.3
+  jaccard_max: 0.6
+
+# Supporting Facts Extraction
+fact_extraction:
+  max_sentences: 10
+  verify_minimization: true
+
+# Answer Generation
+answer_generation:
+  evidence_tag: "<|EVIDENCE|>"
+  think_tag: "<|think|>"
+  answer_tag: "<|answer|>"
+
+# Quality Control
+quality:
+  min_cross_doc_pmcids: 2
+  require_entity_coverage: true
+  require_minimization: true
+  require_evidence_copy: true
+  min_pass_rate: 0.8
+
+# Batch Processing
+batch:
+  batch_size: 10
+  checkpoint_interval: 100
+  parallel_calls: 5
+  rate_limit: 50  # calls per minute
+
+# Logging
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  format: json  # json, text
+  log_file: logs/synthesis.log

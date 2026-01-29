@@ -1,0 +1,23 @@
+# Development Configuration
+
+environment: dev
+
+# LLM Configuration (Development)
+llm:
+  model: glm-4-flash  # Faster, cheaper model for development
+  temperature: 0.5
+  max_tokens: 1000
+
+# Question Generation (Development)
+question_generation:
+  num_samples: 10  # Small sample for testing
+
+# Batch Processing (Development)
+batch:
+  batch_size: 2
+  checkpoint_interval: 5
+  parallel_calls: 2
+
+# Logging (Development)
+logging:
+  level: DEBUG  # Verbose logging for development
