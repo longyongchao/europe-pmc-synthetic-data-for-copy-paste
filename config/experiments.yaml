@@ -1,0 +1,79 @@
+# Experiment Configuration for Parallel Execution
+# This file defines multiple experiments to run in parallel across git worktrees
+
+experiments:
+  # Baseline configuration
+  - name: baseline
+    worktree: experiment-baseline
+    samples: 500
+    params:
+      temperature: 0.7
+      max_tokens: 2000
+      model: "glm-4-plus"
+      num_gold_min: 2
+      num_gold_max: 3
+      num_noise: 1
+      noise_strategy: "jaccard_similarity"
+      min_quality_score: 0.8
+
+  # High temperature for more diversity
+  - name: high_temp
+    worktree: experiment-high-temp
+    samples: 500
+    params:
+      temperature: 0.9
+      max_tokens: 2000
+      model: "glm-4-plus"
+      num_gold_min: 2
+      num_gold_max: 3
+      num_noise: 1
+      noise_strategy: "jaccard_similarity"
+      min_quality_score: 0.8
+
+  # Conservative configuration
+  - name: conservative
+    worktree: experiment-conservative
+    samples: 500
+    params:
+      temperature: 0.3
+      max_tokens: 2000
+      model: "glm-4-plus"
+      num_gold_min: 2
+      num_gold_max: 3
+      num_noise: 1
+      noise_strategy: "jaccard_similarity"
+      min_quality_score: 0.9
+
+  # More noise papers for harder retrieval
+  - name: high_noise
+    worktree: experiment-high-noise
+    samples: 500
+    params:
+      temperature: 0.7
+      max_tokens: 2000
+      model: "glm-4-plus"
+      num_gold_min: 2
+      num_gold_max: 3
+      num_noise: 2
+      noise_strategy: "jaccard_similarity"
+      min_quality_score: 0.8
+
+# Global settings
+global:
+  base_branch: main
+  parent_dir: ../
+  checkpoint_interval: 100
+  enable_monitoring: true
+  log_level: INFO
+
+# Output settings
+output:
+  results_dir: data/experiments
+  aggregated_results: data/experiments/aggregated_results.json
+  comparison_report: data/experiments/comparison_report.md
+
+# Worktree management
+worktree:
+  auto_create: true
+  auto_cleanup: false
+  keep_after_completion: true
