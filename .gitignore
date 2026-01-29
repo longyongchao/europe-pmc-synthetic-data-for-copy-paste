@@ -21,3 +21,18 @@ old.json
 disagreement_ent.csv
 *.log
 tmp/
+
+# Data synthesis outputs
+data/interim/
+data/final/
+config/secrets.yaml
+
+# Python cache
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.venv/
+env/
